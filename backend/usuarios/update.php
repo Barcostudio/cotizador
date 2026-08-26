@@ -19,6 +19,16 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
 
     try {
+        // ✅ Validar que el correo no esté en otro usuario
+        $stmt = $pdo->prepare("SELECT id FROM usuarios WHERE email = ? AND id != ?");
+        $stmt->execute([$email, $id]);
+        if ($stmt->fetch()) {
+            // Si ya existe, no se hace el UPDATE
+            echo json_encode(["status" => "error", "message" => "El correo ya está registrado por otro usuario"]);
+            exit;
+        }
+
+        // Solo si no hay duplicado, se actualiza
         $stmt = $pdo->prepare("UPDATE usuarios SET nombre = ?, email = ?, rol_id = ? WHERE id = ?");
         $stmt->execute([$nombre, $email, $rol_id, $id]);
 

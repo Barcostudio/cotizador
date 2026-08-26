@@ -34,6 +34,24 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             exit;
         }
 
+        // Validar email único (excluyendo el mismo cliente)
+        $stmt = $pdo->prepare("SELECT id FROM clientes WHERE email = ? AND id != ?");
+        $stmt->execute([$email, $id]);
+        if ($stmt->fetch()) {
+            echo json_encode(["status" => "error", "message" => "El correo ya está registrado"]);
+            exit;
+        }
+
+        // Validar teléfono único (excluyendo el mismo cliente)
+        if (!empty($telefono)) {
+            $stmt = $pdo->prepare("SELECT id FROM clientes WHERE telefono = ? AND id != ?");
+            $stmt->execute([$telefono, $id]);
+            if ($stmt->fetch()) {
+                echo json_encode(["status" => "error", "message" => "El teléfono ya está registrado"]);
+                exit;
+            }
+        }
+
         // Actualizar cliente
         $stmt = $pdo->prepare("UPDATE clientes 
                                SET nombre = ?, email = ?, telefono = ?, direccion = ? 

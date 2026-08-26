@@ -24,8 +24,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const data = await res.json();
         mostrarToast(data.message, data.status === "success" ? "success" : "error");
-        form.reset();
-        cargarUsuarios();
+
+        if (data.status === "success") {
+          form.reset();
+          cargarUsuarios();
+        }
       } catch (err) {
         console.error("Error al registrar usuario:", err);
         mostrarToast("Error de conexión con el servidor.", "error");
@@ -52,9 +55,12 @@ document.addEventListener("DOMContentLoaded", function () {
         const data = await res.json();
         mostrarToast(data.message, data.status === "success" ? "success" : "error");
 
-        const modal = bootstrap.Modal.getInstance(document.getElementById("modalEditar"));
-        modal.hide();
-        cargarUsuarios();
+        if (data.status === "success") {
+          const modal = bootstrap.Modal.getInstance(document.getElementById("modalEditar"));
+          modal.hide();
+          cargarUsuarios();
+        }
+        // ❌ Si es error, no se cierra el modal, se mantiene abierto para corregir
       } catch (err) {
         console.error("Error al actualizar usuario:", err);
         mostrarToast("Error de conexión con el servidor.", "error");
@@ -105,13 +111,15 @@ async function cargarUsuarios() {
             <td>${u.email}</td>
             <td>${u.rol}</td>
             <td class="text-center">
-              <button class="btn btn-sm btn-warning" 
-                      onclick="abrirModalEditar(${u.id}, '${u.nombre}', '${u.email}', '${u.rol}')">
-                Editar
-              </button>
-              <button class="btn btn-sm btn-danger" onclick="confirmarEliminar(${u.id}, '${u.nombre}')">
-                Eliminar
-              </button>
+              <div class="d-flex justify-content-center gap-2">
+                <button class="btn btn-sm btn-warning" 
+                        onclick="abrirModalEditar(${u.id}, '${u.nombre}', '${u.email}', '${u.rol}')">
+                  Editar
+                </button>
+                <button class="btn btn-sm btn-danger" onclick="confirmarEliminar(${u.id}, '${u.nombre}')">
+                  Eliminar
+                </button>
+              </div>
             </td>
           </tr>
         `;

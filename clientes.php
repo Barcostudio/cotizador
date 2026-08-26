@@ -18,7 +18,7 @@
       <p class="text-muted">Administra tu cartera y registra visitas</p>
     </div>
 
-    <!-- Mensajes -->
+    <!-- Mensajes (se reemplaza por toasts) -->
     <div id="mensajes" class="mb-3"></div>
 
     <!-- Formulario -->
@@ -37,10 +37,13 @@
           <input type="text" id="telefono" class="form-control" placeholder="Ej. 222-123-4567">
         </div>
         <div class="col-md-6">
-          <label for="direccion" class="form-label">Dirección / Ubicación</label>
-          <input type="text" id="direccion" class="form-control" 
-                 placeholder="Ej. Calle 5 #123, Tehuacán o enlace de Google Maps">
+          <label for="telefono" class="form-label">Ubicación</label>
+          <div class="input-group">
+            <input type="text" id="direccion" class="form-control" placeholder="Dirección o enlace de Google Maps">
+            <button type="button" class="btn btn-outline-secondary" onclick="obtenerUbicacion()">Usar ubicación actual</button>
+          </div>
         </div>
+
         <div class="col-12 text-center">
           <button type="submit" class="btn btn-primary">Registrar Cliente</button>
         </div>
@@ -50,6 +53,7 @@
     <!-- Listado -->
     <div class="card p-4 shadow-sm">
       <h5 class="mb-3">Clientes registrados</h5>
+      <input type="text" id="buscarCliente" class="form-control mb-3" placeholder="Buscar por nombre, correo o teléfono">
       <table class="table table-striped">
         <thead>
           <tr>
@@ -63,64 +67,80 @@
           </tr>
         </thead>
         <tbody id="clientesList">
+          <!-- Aquí el JS reemplaza esta fila inicial -->
           <tr><td colspan="7" class="text-center text-muted">No hay clientes registrados</td></tr>
         </tbody>
       </table>
     </div>
   </main>
 
-  <!-- Modal Editar -->
-  <div class="modal fade" id="modalEditarCliente" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog">
-      <form id="editClienteForm" class="modal-content">
-        <div class="modal-header bg-warning">
-          <h5 class="modal-title">Editar Cliente</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-        </div>
-        <div class="modal-body">
-          <input type="hidden" id="editId">
-          <div class="mb-3">
-            <label for="editNombre" class="form-label">Nombre</label>
-            <input type="text" id="editNombre" class="form-control" required>
-          </div>
-          <div class="mb-3">
-            <label for="editEmail" class="form-label">Correo</label>
-            <input type="email" id="editEmail" class="form-control" required>
-          </div>
-          <div class="mb-3">
-            <label for="editTelefono" class="form-label">Teléfono</label>
-            <input type="text" id="editTelefono" class="form-control">
-          </div>
-          <div class="mb-3">
-            <label for="editDireccion" class="form-label">Dirección / Ubicación</label>
-            <input type="text" id="editDireccion" class="form-control">
-          </div>
-        </div>
-        <div class="modal-footer">
-          <button type="submit" class="btn btn-success">Guardar cambios</button>
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- Modal Historial -->
-  <div class="modal fade" id="modalHistorial" tabindex="-1" aria-hidden="true">
+  <!-- Modal Editar Cliente -->
+  <div class="modal fade" id="modalEditarCliente" tabindex="-1" aria-labelledby="modalEditarClienteLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg">
-      <div class="modal-content">
-        <div class="modal-header bg-info">
-          <h5 class="modal-title">Historial de Cotizaciones</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      <div class="modal-content shadow">
+        <div class="modal-header bg-warning">
+          <h5 class="modal-title" id="modalEditarClienteLabel">Editar Cliente</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
         </div>
         <div class="modal-body">
-          <div id="historialContent"></div>
-          <div id="historialMensaje" class="text-muted"></div>
+          <form id="editClienteForm" class="row g-3">
+            <input type="hidden" id="editId">
+
+            <div class="col-md-6">
+              <label for="editNombre" class="form-label">Nombre</label>
+              <input type="text" class="form-control" id="editNombre" required>
+            </div>
+
+            <div class="col-md-6">
+              <label for="editEmail" class="form-label">Correo</label>
+              <input type="email" class="form-control" id="editEmail" required>
+            </div>
+
+            <div class="col-md-6">
+              <label for="editTelefono" class="form-label">Teléfono</label>
+              <input type="text" class="form-control" id="editTelefono">
+            </div>
+
+            <div class="col-md-6">
+              <label for="editDireccion" class="form-label">Dirección / Ubicación</label>
+              <input type="text" class="form-control" id="editDireccion">
+            </div>
+
+            <div class="col-md-12 text-end">
+              <button type="submit" class="btn btn-success">Guardar cambios</button>
+            </div>
+          </form>
         </div>
       </div>
     </div>
   </div>
 
+  <!-- Modal Historial -->
+  <div class="modal fade" id="modalHistorial" tabindex="-1" aria-labelledby="modalHistorialLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content shadow">
+        <div class="modal-header bg-info">
+          <h5 class="modal-title" id="modalHistorialLabel">Historial de Cotizaciones</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <!-- Mensaje de estado -->
+          <div id="historialMensaje" class="alert alert-info d-none"></div>
+          <!-- Contenido dinámico -->
+          <div id="historialContent"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contenedor de Toasts -->
+  <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1055">
+    <div id="toastContainer"></div>
+  </div>
+
   <?php include("footer.php"); ?>
+  <!-- Bootstrap JS necesario para modales -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/clientes.js"></script>
 </body>
 </html>

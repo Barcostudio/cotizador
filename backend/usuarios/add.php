@@ -23,11 +23,21 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $passwordHash = password_hash($password, PASSWORD_DEFAULT);
 
     try {
+        // ✅ Validar que el correo no exista ya
+        $stmt = $pdo->prepare("SELECT id FROM usuarios WHERE email = ?");
+        $stmt->execute([$email]);
+        if ($stmt->fetch()) {
+            echo json_encode(["status" => "error", "message" => "El correo ya está registrado"]);
+            exit;
+        }
+
+        // Insertar usuario
         $stmt = $pdo->prepare("INSERT INTO usuarios (nombre, email, password, rol_id) VALUES (?, ?, ?, ?)");
         $stmt->execute([$nombre, $email, $passwordHash, $rol_id]);
 
         echo json_encode(["status" => "success", "message" => "Usuario registrado correctamente"]);
     } catch (Exception $e) {
+        // Capturar error SQL genérico
         echo json_encode(["status" => "error", "message" => "Error al registrar usuario: " . $e->getMessage()]);
     }
 }
