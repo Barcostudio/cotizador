@@ -15,11 +15,15 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
 
     try {
-        // Primero eliminamos cotizaciones asociadas (si aplica)
-        $stmt = $pdo->prepare("DELETE FROM cotizaciones WHERE cliente_id = ?");
-        $stmt->execute([$id]);
+        // Validar que el cliente exista
+        $check = $pdo->prepare("SELECT id FROM clientes WHERE id = ?");
+        $check->execute([$id]);
+        if ($check->rowCount() === 0) {
+            echo json_encode(["status" => "error", "message" => "El cliente no existe"]);
+            exit;
+        }
 
-        // Luego eliminamos el cliente
+        // Eliminar cliente (cotizaciones se borran automáticamente si tienes ON DELETE CASCADE)
         $stmt = $pdo->prepare("DELETE FROM clientes WHERE id = ?");
         $stmt->execute([$id]);
 

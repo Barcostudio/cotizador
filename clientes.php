@@ -18,6 +18,9 @@
       <p class="text-muted">Administra tu cartera y registra visitas</p>
     </div>
 
+    <!-- Mensajes -->
+    <div id="mensajes" class="mb-3"></div>
+
     <!-- Formulario -->
     <div class="card p-4 shadow-sm mb-4">
       <form id="addClienteForm" class="row g-3">
@@ -59,7 +62,9 @@
             <th class="text-center">Acciones</th>
           </tr>
         </thead>
-        <tbody id="clientesList"></tbody>
+        <tbody id="clientesList">
+          <tr><td colspan="7" class="text-center text-muted">No hay clientes registrados</td></tr>
+        </tbody>
       </table>
     </div>
   </main>
@@ -109,6 +114,7 @@
         </div>
         <div class="modal-body">
           <div id="historialContent"></div>
+          <div id="historialMensaje" class="text-muted"></div>
         </div>
       </div>
     </div>

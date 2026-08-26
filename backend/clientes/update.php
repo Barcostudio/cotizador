@@ -13,21 +13,46 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $telefono  = trim($_POST["telefono"] ?? "");
     $direccion = trim($_POST["direccion"] ?? "");
 
+    // Validaciones básicas
     if ($id <= 0 || $nombre === "" || $email === "") {
-        echo json_encode(["status" => "error", "message" => "Datos incompletos para actualizar"]);
+        echo json_encode([
+            "status" => "error",
+            "message" => "Datos incompletos para actualizar"
+        ]);
         exit;
     }
 
     try {
+        // Validar que el cliente exista
+        $check = $pdo->prepare("SELECT id FROM clientes WHERE id = ?");
+        $check->execute([$id]);
+        if ($check->rowCount() === 0) {
+            echo json_encode([
+                "status" => "error",
+                "message" => "El cliente no existe"
+            ]);
+            exit;
+        }
+
+        // Actualizar cliente
         $stmt = $pdo->prepare("UPDATE clientes 
-                               SET nombre=?, email=?, telefono=?, direccion=? 
-                               WHERE id=?");
+                               SET nombre = ?, email = ?, telefono = ?, direccion = ? 
+                               WHERE id = ?");
         $stmt->execute([$nombre, $email, $telefono, $direccion, $id]);
 
-        echo json_encode(["status" => "success", "message" => "Cliente actualizado correctamente"]);
+        echo json_encode([
+            "status" => "success",
+            "message" => "Cliente actualizado correctamente"
+        ]);
     } catch (Exception $e) {
-        echo json_encode(["status" => "error", "message" => "Error al actualizar cliente: " . $e->getMessage()]);
+        echo json_encode([
+            "status" => "error",
+            "message" => "Error al actualizar cliente: " . $e->getMessage()
+        ]);
     }
 } else {
-    echo json_encode(["status" => "error", "message" => "Método no permitido"]);
+    echo json_encode([
+        "status" => "error",
+        "message" => "Método no permitido"
+    ]);
 }

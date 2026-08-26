@@ -10,10 +10,18 @@ try {
                          ORDER BY fecha_registro DESC");
     $clientes = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-    echo json_encode([
-        "status" => "success",
-        "clientes" => $clientes
-    ]);
+    if (empty($clientes)) {
+        echo json_encode([
+            "status" => "success",
+            "clientes" => [],
+            "message" => "No hay clientes registrados"
+        ]);
+    } else {
+        echo json_encode([
+            "status" => "success",
+            "clientes" => $clientes
+        ]);
+    }
 } catch (Exception $e) {
     echo json_encode([
         "status" => "error",

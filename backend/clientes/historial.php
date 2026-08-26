@@ -19,9 +19,11 @@ if ($_SERVER["REQUEST_METHOD"] === "GET") {
 
     try {
         // Validar que el cliente exista
-        $check = $pdo->prepare("SELECT id FROM clientes WHERE id = ?");
+        $check = $pdo->prepare("SELECT nombre FROM clientes WHERE id = ?");
         $check->execute([$cliente_id]);
-        if ($check->rowCount() === 0) {
+        $cliente = $check->fetch(PDO::FETCH_ASSOC);
+
+        if (!$cliente) {
             echo json_encode([
                 "status" => "error",
                 "message" => "El cliente no existe"
@@ -37,11 +39,23 @@ if ($_SERVER["REQUEST_METHOD"] === "GET") {
         $stmt->execute([$cliente_id]);
         $cotizaciones = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-        echo json_encode([
-            "status" => "success",
-            "cliente_id" => $cliente_id,
-            "cotizaciones" => $cotizaciones
-        ]);
+        // Respuesta clara: si no hay cotizaciones, devolver mensaje
+        if (empty($cotizaciones)) {
+            echo json_encode([
+                "status" => "success",
+                "cliente_id" => $cliente_id,
+                "cliente_nombre" => $cliente["nombre"],
+                "cotizaciones" => [],
+                "message" => "El cliente no tiene cotizaciones registradas"
+            ]);
+        } else {
+            echo json_encode([
+                "status" => "success",
+                "cliente_id" => $cliente_id,
+                "cliente_nombre" => $cliente["nombre"],
+                "cotizaciones" => $cotizaciones
+            ]);
+        }
     } catch (Exception $e) {
         echo json_encode([
             "status" => "error",

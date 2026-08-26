@@ -2,8 +2,7 @@
   <div class="container">
     <!-- Logo en blanco -->
     <a class="navbar-brand d-flex align-items-center" href="index.php">
-      <img src="https://barcostudio.com/wp-content/uploads/2021/10/logo-barco.svg" 
-           alt="Barcostudio Logo" class="logo-barco">
+      <img src="img/Logo-blanco-png.png" alt="Barcostudio Logo" class="logo-barco">
     </a>
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" 
