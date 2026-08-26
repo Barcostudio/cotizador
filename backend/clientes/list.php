@@ -1,0 +1,20 @@
+<?php
+require_once("../auth/session_guard.php");
+require_once("../db.php"); // tu conexión PDO
+
+header("Content-Type: application/json; charset=UTF-8");
+
+try {
+    $stmt = $conn->query("SELECT id, nombre, email, telefono, direccion, fecha_registro FROM clientes ORDER BY fecha_registro DESC");
+    $clientes = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+    echo json_encode([
+        "status" => "success",
+        "clientes" => $clientes
+    ]);
+} catch (Exception $e) {
+    echo json_encode([
+        "status" => "error",
+        "message" => "Error al obtener clientes: " . $e->getMessage()
+    ]);
+}

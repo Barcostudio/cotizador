@@ -18,7 +18,7 @@
       <button type="submit">Ingresar</button>
     </form>
   </div>
-
+<?php include("footer.php"); ?>
   <script>
     document.getElementById("loginForm").addEventListener("submit", async (e) => {
       e.preventDefault();

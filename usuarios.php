@@ -116,7 +116,7 @@
 <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1055">
   <div id="toastContainer"></div>
 </div>
-
+<?php include("footer.php"); ?>
 <script src="js/usuarios.js"></script>
 </body>
 </html>

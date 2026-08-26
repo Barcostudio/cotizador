@@ -4,16 +4,28 @@ require_once("../middleware.php");
 
 verificarSesion();
 
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $id = intval($_POST["id"]);
-    $nombre = $_POST["nombre"];
-    $email = $_POST["email"];
-    $telefono = $_POST["telefono"];
-    $direccion = $_POST["direccion"];
+header("Content-Type: application/json; charset=UTF-8");
 
-    $stmt = $conn->prepare("UPDATE clientes SET nombre=?, email=?, telefono=?, direccion=? WHERE id=?");
-    $stmt->execute([$nombre, $email, $telefono, $direccion, $id]);
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $id        = intval($_POST["id"] ?? 0);
+    $nombre    = trim($_POST["nombre"] ?? "");
+    $email     = trim($_POST["email"] ?? "");
+    $telefono  = trim($_POST["telefono"] ?? "");
+    $direccion = trim($_POST["direccion"] ?? "");
 
-    echo json_encode(["status" => "success", "message" => "Cliente actualizado"]);
+    if ($id <= 0 || $nombre === "" || $email === "") {
+        echo json_encode(["status" => "error", "message" => "Datos incompletos para actualizar"]);
+        exit;
+    }
+
+    try {
+        $stmt = $conn->prepare("UPDATE clientes SET nombre=?, email=?, telefono=?, direccion=? WHERE id=?");
+        $stmt->execute([$nombre, $email, $telefono, $direccion, $id]);
+
+        echo json_encode(["status" => "success", "message" => "Cliente actualizado correctamente"]);
+    } catch (Exception $e) {
+        echo json_encode(["status" => "error", "message" => "Error al actualizar cliente: " . $e->getMessage()]);
+    }
+} else {
+    echo json_encode(["status" => "error", "message" => "Método no permitido"]);
 }
-?>

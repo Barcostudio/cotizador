@@ -1,3 +1,27 @@
+/* ===== Layout general ===== */
+html, body {
+  height: 100%;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== Contenido principal ===== */
+main {
+  flex: 1; /* ocupa todo el espacio disponible */
+}
+
+/* ===== Footer ===== */
+footer {
+  background: #0A0A0A;   /* oscuro corporativo */
+  color: #fff;
+  text-align: center;
+  padding: 15px;
+  font-size: 0.9rem;
+  margin-top: auto;      /* empuja el footer al fondo */
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+
 /* ===== Reset básico ===== */
 * {
   margin: 0;
@@ -7,10 +31,10 @@
 
 /* ===== Estilos generales ===== */
 body {
-  font-family: Arial, sans-serif;
-  background: #f4f4f4;
+  font-family: 'Poppins', sans-serif;
+  background: #f4f6f9;
   color: #333;
-  line-height: 1.5;
+  line-height: 1.6;
 }
 
 /* ===== Contenedor principal ===== */
@@ -24,100 +48,126 @@ body {
 /* ===== Login ===== */
 .login-box {
   background: #fff;
-  padding: 25px;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
   width: 100%;
-  max-width: 380px;
-  margin: 60px auto;
+  max-width: 400px;
+  margin: 80px auto;
   display: flex;
   flex-direction: column;
-  gap: 15px; /* separación automática entre elementos */
+  gap: 18px; /* separación uniforme entre elementos */
 }
 
 .login-box h2 {
   text-align: center;
-  font-size: 1.5rem;
-  margin-bottom: 10px;
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin-bottom: 15px; /* más aire debajo del título */
+  color: #0A0A0A;
 }
 
 .login-box input {
   width: 100%;
   padding: 12px;
   border: 1px solid #ccc;
-  border-radius: 4px;
+  border-radius: 6px;
   font-size: 1rem;
-  margin-top: 10px;
+  margin-bottom: 12px; /* separación entre inputs */
 }
+
 .login-box button {
   width: 100%;
   padding: 12px;
   background: #007BFF;
   color: #fff;
   border: none;
-  border-radius: 4px;
+  border-radius: 6px;
   font-size: 1rem;
+  font-weight: 500;
   cursor: pointer;
-  margin-top: 10px; /* separación respecto al último input */
+  transition: background 0.3s;
+  margin-top: 5px; /* separación respecto al último input */
 }
 
 .login-box button:hover {
   background: #0056b3;
 }
 
-/* ===== Dashboard / Panel ===== */
-.header {
+/* ===== Header / Hero ===== */
+.header, .hero {
   background: #007BFF;
   color: #fff;
-  padding: 15px;
+  padding: 20px;
   text-align: center;
-  font-size: 1.2rem;
+  font-size: 1.4rem;
+  font-weight: 600;
 }
 
+.hero h1 {
+  font-size: 2rem;
+}
+
+.hero p {
+  font-size: 1.1rem;
+  color: #ccc; /* contraste mejor que blanco */
+}
+
+/* ===== Navbar ===== */
 .navbar {
-  display: flex;
-  flex-wrap: wrap;
-  background: #f8f9fa;
-  padding: 10px;
-  gap: 10px;
+  background: #0A0A0A !important;
 }
 
 .navbar a {
   text-decoration: none;
-  color: #007BFF;
+  color: #fff !important;
+  font-weight: 500;
   padding: 8px 12px;
   border-radius: 4px;
-  transition: background 0.3s;
+  transition: color 0.3s, background 0.3s;
 }
 
 .navbar a:hover {
-  background: #e2e6ea;
+  color: #007BFF !important;
+  background: rgba(255,255,255,0.1);
 }
 
+/* ===== Cards ===== */
 .card {
   background: #fff;
-  border-radius: 8px;
+  border: none;
+  border-radius: 12px;
   padding: 20px;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
-  margin: 15px 0;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  margin: 20px 0;
+  transition: transform 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-3px);
 }
 
 /* ===== Tablas ===== */
 table {
   width: 100%;
   border-collapse: collapse;
-  margin: 15px 0;
+  margin: 20px 0;
 }
 
 table th, table td {
   border: 1px solid #ddd;
-  padding: 10px;
+  padding: 12px;
   text-align: left;
 }
 
 table th {
-  background: #007BFF;
+  background: #0A0A0A;
   color: #fff;
+  font-weight: 600;
+}
+
+table tr:nth-child(even) {
+  background-color: #f9f9f9;
 }
 
 /* ===== Responsive ===== */
@@ -126,21 +176,51 @@ table th {
     flex-direction: column;
   }
   .login-box {
-    margin: 40px auto;
-    padding: 20px;
+    margin: 50px auto;
+    padding: 25px;
   }
 }
 
 @media (max-width: 480px) {
   .login-box {
-    padding: 15px;
-    gap: 12px;
+    padding: 20px;
+    gap: 14px;
   }
   .login-box h2 {
-    font-size: 1.2rem;
+    font-size: 1.3rem;
   }
   table th, table td {
     font-size: 0.9rem;
     padding: 8px;
   }
 }
+/* Logo en navbar */
+.logo-barco {
+  height: 32px;                  /* altura coherente con el menú */
+  display: inline-block;
+  vertical-align: middle;
+  filter: brightness(0) invert(1); /* convierte el SVG a blanco */
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;           /* alinea logo en altura */
+}
+
+.navbar {
+  padding-left: 20px;
+  padding-right: 20px;
+}
+/* Dashboard */
+main h2 {
+  font-size: 1.8rem;
+}
+.card h6 {
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.card div {
+  min-height: 40px; /* asegura espacio aunque esté vacío */
+}
+
+

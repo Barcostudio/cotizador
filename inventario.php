@@ -1,5 +1,4 @@
 <?php require_once("backend/auth/session_guard.php"); ?>
-<?php include("menu.php"); ?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -11,6 +10,7 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </head>
 <body>
+  <?php include("menu.php"); ?>
   <h2>Gestión de Inventario</h2>
   <form id="addInventarioForm">
     <input type="text" id="producto" placeholder="Producto" required>
@@ -22,6 +22,7 @@
     <button type="submit">Registrar</button>
   </form>
   <div id="inventarioList"></div>
+  <?php include("footer.php"); ?>
   <script src="js/inventario.js"></script>
 </body>
 </html>
