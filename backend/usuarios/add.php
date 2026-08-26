@@ -5,15 +5,30 @@ require_once("../middleware.php");
 verificarSesion();
 verificarRol(["admin"]);
 
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $nombre = $_POST["nombre"];
-    $email = $_POST["email"];
-    $password = password_hash($_POST["password"], PASSWORD_DEFAULT);
-    $rol = $_POST["rol"];
+header('Content-Type: application/json');
 
-    $stmt = $conn->prepare("INSERT INTO usuarios (nombre, email, password, rol) VALUES (?, ?, ?, ?)");
-    $stmt->execute([$nombre, $email, $password, $rol]);
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $nombre   = trim($_POST["nombre"] ?? '');
+    $email    = trim($_POST["email"] ?? '');
+    $password = $_POST["password"] ?? '';
+    $rol_id   = intval($_POST["rol_id"] ?? 2); // 2 = vendedor por defecto
 
-    echo json_encode(["status" => "success", "message" => "Usuario registrado"]);
+    // Validar campos mínimos
+    if ($nombre === '' || $email === '' || $password === '') {
+        echo json_encode(["status" => "error", "message" => "Todos los campos son obligatorios"]);
+        exit;
+    }
+
+    // Hash seguro de la contraseña
+    $passwordHash = password_hash($password, PASSWORD_DEFAULT);
+
+    try {
+        $stmt = $pdo->prepare("INSERT INTO usuarios (nombre, email, password, rol_id) VALUES (?, ?, ?, ?)");
+        $stmt->execute([$nombre, $email, $passwordHash, $rol_id]);
+
+        echo json_encode(["status" => "success", "message" => "Usuario registrado correctamente"]);
+    } catch (Exception $e) {
+        echo json_encode(["status" => "error", "message" => "Error al registrar usuario: " . $e->getMessage()]);
+    }
 }
 ?>

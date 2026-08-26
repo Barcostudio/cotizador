@@ -1,7 +1,12 @@
 <?php
 session_start();
+
+// Destruir sesión
+$_SESSION = [];
 session_unset();
 session_destroy();
 
-echo json_encode(["status" => "success", "message" => "Sesión cerrada"]);
+// Redirigir al login
+header("Location: /cotizador/login.php");
+exit;
 ?>

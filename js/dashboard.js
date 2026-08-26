@@ -2,7 +2,10 @@
 document.addEventListener("DOMContentLoaded", function () {
   async function cargarDashboard() {
     try {
-      const res = await fetch("backend/dashboard.php");
+      const res = await fetch("backend/dashboard.php", {
+        method: "GET",
+        credentials: "include"
+      });
       const data = await res.json();
 
       if (data.status === "success") {
@@ -25,7 +28,7 @@ document.addEventListener("DOMContentLoaded", function () {
           "<h3>Últimas acciones</h3><pre>" +
           JSON.stringify(data.dashboard.auditoria, null, 2) + "</pre>";
       } else {
-        alert("No se pudo cargar el dashboard.");
+        alert(data.message || "No se pudo cargar el dashboard.");
       }
     } catch (err) {
       console.error("Error en dashboard:", err);

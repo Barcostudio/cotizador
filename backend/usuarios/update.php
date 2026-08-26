@@ -5,15 +5,26 @@ require_once("../middleware.php");
 verificarSesion();
 verificarRol(["admin"]);
 
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $id = intval($_POST["id"]);
-    $nombre = $_POST["nombre"];
-    $email = $_POST["email"];
-    $rol = $_POST["rol"];
+header('Content-Type: application/json');
 
-    $stmt = $conn->prepare("UPDATE usuarios SET nombre=?, email=?, rol=? WHERE id=?");
-    $stmt->execute([$nombre, $email, $rol, $id]);
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $id     = intval($_POST["id"] ?? 0);
+    $nombre = trim($_POST["nombre"] ?? '');
+    $email  = trim($_POST["email"] ?? '');
+    $rol_id = intval($_POST["rol_id"] ?? 2); // 2 = vendedor por defecto
 
-    echo json_encode(["status" => "success", "message" => "Usuario actualizado"]);
+    if ($id <= 0 || $nombre === '' || $email === '') {
+        echo json_encode(["status" => "error", "message" => "Datos incompletos para actualizar"]);
+        exit;
+    }
+
+    try {
+        $stmt = $pdo->prepare("UPDATE usuarios SET nombre = ?, email = ?, rol_id = ? WHERE id = ?");
+        $stmt->execute([$nombre, $email, $rol_id, $id]);
+
+        echo json_encode(["status" => "success", "message" => "Usuario actualizado correctamente"]);
+    } catch (Exception $e) {
+        echo json_encode(["status" => "error", "message" => "Error al actualizar usuario: " . $e->getMessage()]);
+    }
 }
 ?>
