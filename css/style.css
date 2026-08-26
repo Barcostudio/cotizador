@@ -1,0 +1,146 @@
+/* ===== Reset básico ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ===== Estilos generales ===== */
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f4f4;
+  color: #333;
+  line-height: 1.5;
+}
+
+/* ===== Contenedor principal ===== */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: auto;
+  padding: 20px;
+}
+
+/* ===== Login ===== */
+.login-box {
+  background: #fff;
+  padding: 25px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  width: 100%;
+  max-width: 380px;
+  margin: 60px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 15px; /* separación automática entre elementos */
+}
+
+.login-box h2 {
+  text-align: center;
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+}
+
+.login-box input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1rem;
+  margin-top: 10px;
+}
+.login-box button {
+  width: 100%;
+  padding: 12px;
+  background: #007BFF;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-top: 10px; /* separación respecto al último input */
+}
+
+.login-box button:hover {
+  background: #0056b3;
+}
+
+/* ===== Dashboard / Panel ===== */
+.header {
+  background: #007BFF;
+  color: #fff;
+  padding: 15px;
+  text-align: center;
+  font-size: 1.2rem;
+}
+
+.navbar {
+  display: flex;
+  flex-wrap: wrap;
+  background: #f8f9fa;
+  padding: 10px;
+  gap: 10px;
+}
+
+.navbar a {
+  text-decoration: none;
+  color: #007BFF;
+  padding: 8px 12px;
+  border-radius: 4px;
+  transition: background 0.3s;
+}
+
+.navbar a:hover {
+  background: #e2e6ea;
+}
+
+.card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  margin: 15px 0;
+}
+
+/* ===== Tablas ===== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 15px 0;
+}
+
+table th, table td {
+  border: 1px solid #ddd;
+  padding: 10px;
+  text-align: left;
+}
+
+table th {
+  background: #007BFF;
+  color: #fff;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+  }
+  .login-box {
+    margin: 40px auto;
+    padding: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .login-box {
+    padding: 15px;
+    gap: 12px;
+  }
+  .login-box h2 {
+    font-size: 1.2rem;
+  }
+  table th, table td {
+    font-size: 0.9rem;
+    padding: 8px;
+  }
+}
