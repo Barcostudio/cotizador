@@ -16,11 +16,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     try {
         // Primero eliminamos cotizaciones asociadas (si aplica)
-        $stmt = $conn->prepare("DELETE FROM cotizaciones WHERE cliente_id = ?");
+        $stmt = $pdo->prepare("DELETE FROM cotizaciones WHERE cliente_id = ?");
         $stmt->execute([$id]);
 
         // Luego eliminamos el cliente
-        $stmt = $conn->prepare("DELETE FROM clientes WHERE id = ?");
+        $stmt = $pdo->prepare("DELETE FROM clientes WHERE id = ?");
         $stmt->execute([$id]);
 
         echo json_encode(["status" => "success", "message" => "Cliente eliminado correctamente"]);

@@ -18,10 +18,22 @@ if ($_SERVER["REQUEST_METHOD"] === "GET") {
     }
 
     try {
-        $stmt = $conn->prepare("SELECT c.id, c.folio, c.subtotal, c.iva, c.total, c.fecha
-                                FROM cotizaciones c
-                                WHERE c.cliente_id = ?
-                                ORDER BY c.fecha DESC");
+        // Validar que el cliente exista
+        $check = $pdo->prepare("SELECT id FROM clientes WHERE id = ?");
+        $check->execute([$cliente_id]);
+        if ($check->rowCount() === 0) {
+            echo json_encode([
+                "status" => "error",
+                "message" => "El cliente no existe"
+            ]);
+            exit;
+        }
+
+        // Obtener cotizaciones
+        $stmt = $pdo->prepare("SELECT c.id, c.folio, c.subtotal, c.iva, c.total, c.fecha, c.estatus
+                               FROM cotizaciones c
+                               WHERE c.cliente_id = ?
+                               ORDER BY c.fecha DESC");
         $stmt->execute([$cliente_id]);
         $cotizaciones = $stmt->fetchAll(PDO::FETCH_ASSOC);
 

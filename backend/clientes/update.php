@@ -19,7 +19,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
 
     try {
-        $stmt = $conn->prepare("UPDATE clientes SET nombre=?, email=?, telefono=?, direccion=? WHERE id=?");
+        $stmt = $pdo->prepare("UPDATE clientes 
+                               SET nombre=?, email=?, telefono=?, direccion=? 
+                               WHERE id=?");
         $stmt->execute([$nombre, $email, $telefono, $direccion, $id]);
 
         echo json_encode(["status" => "success", "message" => "Cliente actualizado correctamente"]);

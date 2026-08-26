@@ -12,13 +12,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $telefono  = trim($_POST["telefono"] ?? "");
     $direccion = trim($_POST["direccion"] ?? "");
 
-    if ($nombre === "" || $email === "") {
-        echo json_encode(["status" => "error", "message" => "Nombre y correo son obligatorios"]);
+    if ($nombre === "") {
+        echo json_encode(["status" => "error", "message" => "El nombre es obligatorio"]);
         exit;
     }
 
     try {
-        $stmt = $conn->prepare("INSERT INTO clientes (nombre, email, telefono, direccion) VALUES (?, ?, ?, ?)");
+        $stmt = $pdo->prepare("INSERT INTO clientes (nombre, email, telefono, direccion) VALUES (?, ?, ?, ?)");
         $stmt->execute([$nombre, $email, $telefono, $direccion]);
 
         echo json_encode(["status" => "success", "message" => "Cliente registrado correctamente"]);
