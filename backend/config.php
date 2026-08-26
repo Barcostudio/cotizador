@@ -1,6 +1,6 @@
 <?php
 $host = "127.0.0.1";
-$port = "3307"; // cámbialo si tu MySQL usa otro puerto
+$port = "3306"; // cámbialo si tu MySQL usa otro puerto
 $dbname = "cotizador";
 $user = "root";
 $pass = "";
